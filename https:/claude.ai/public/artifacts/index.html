@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header>
+            <h1>⛅ Weather Dashboard</h1>
+            <p class="subtitle">Real-time weather information at your fingertips</p>
+        </header>
+        
+        <!-- Search Controls -->
+        <div class="search-section">
+            <div class="search-container">
+                <input 
+                    type="text" 
+                    id="cityInput" 
+                    placeholder="Enter city name (e.g., London, New York, Tokyo)"
+                    autocomplete="off"
+                >
+                <button id="searchBtn" class="search-btn">
+                    🔍 Search Weather
+                </button>
+            </div>
+            <button id="locationBtn" class="location-btn">
+                📍 Use My Location
+            </button>
+        </div>
+        
+        <!-- Loading Indicator -->
+        <div id="loadingIndicator" class="loading-indicator hidden">
+            <div class="spinner"></div>
+            <p>Fetching weather data...</p>
+        </div>
+        
+        <!-- Error Display -->
+        <div id="errorDisplay" class="error-display hidden">
+            <h3>⚠️ Error</h3>
+            <p id="errorMessage"></p>
+        </div>
+        
+        <!-- Main Weather Display -->
+        <div id="weatherContent" class="weather-content hidden">
+            <!-- Current Weather Card -->
+            <div class="current-weather">
+                <div class="location-info">
+                    <h2 id="cityName">--</h2>
+                    <p id="currentDate">--</p>
+                </div>
+                
+                <div class="weather-main">
+                    <div class="temperature-display">
+                        <span id="temperature" class="temperature">--</span>
+                        <span class="temp-unit">°C</span>
+                    </div>
+                    <div class="weather-icon">
+                        <span id="weatherEmoji">🌤️</span>
+                    </div>
+                </div>
+                
+                <div class="weather-description">
+                    <p id="weatherDesc">--</p>
+                    <p id="feelsLike">Feels like: --°C</p>
+                </div>
+                
+                <!-- Weather Details Grid -->
+                <div class="weather-details">
+                    <div class="detail-card">
+                        <span class="detail-icon">💧</span>
+                        <div class="detail-info">
+                            <p class="detail-label">Humidity</p>
+                            <p id="humidity" class="detail-value">--%</p>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-card">
+                        <span class="detail-icon">💨</span>
+                        <div class="detail-info">
+                            <p class="detail-label">Wind Speed</p>
+                            <p id="windSpeed" class="detail-value">-- km/h</p>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-card">
+                        <span class="detail-icon">🌡️</span>
+                        <div class="detail-info">
+                            <p class="detail-label">Pressure</p>
+                            <p id="pressure" class="detail-value">-- hPa</p>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-card">
+                        <span class="detail-icon">👁️</span>
+                        <div class="detail-info">
+                            <p class="detail-label">Visibility</p>
+                            <p id="visibility" class="detail-value">-- km</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 5-Day Forecast -->
+            <div class="forecast-section">
+                <h3>📅 5-Day Forecast</h3>
+                <div id="forecastContainer" class="forecast-container">
+                    <!-- Forecast cards will be dynamically inserted here -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- Architecture Information -->
+        <div class="architecture-section">
+            <h3>🏗️ Application Architecture</h3>
+            <div class="architecture-grid">
+                <div class="layer-card">
+                    <h4>📊 Data Layer (API)</h4>
+                    <ul>
+                        <li>OpenWeatherMap API</li>
+                        <li>Current weather endpoint</li>
+                        <li>5-day forecast endpoint</li>
+                        <li>Geocoding for coordinates</li>
+                    </ul>
+                </div>
+                
+                <div class="layer-card">
+                    <h4>⚙️ Processing Layer (JavaScript)</h4>
+                    <ul>
+                        <li>API request handling</li>
+                        <li>Data transformation</li>
+                        <li>Error management</li>
+                        <li>Geolocation services</li>
+                    </ul>
+                </div>
+                
+                <div class="layer-card">
+                    <h4>🎨 Presentation Layer (UI)</h4>
+                    <ul>
+                        <li>Responsive HTML structure</li>
+                        <li>Dynamic content updates</li>
+                        <li>Interactive controls</li>
+                        <li>Loading & error states</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <footer>
+            <p>Weather data provided by OpenWeatherMap API</p>
+            <p>Built with HTML, CSS, and JavaScript</p>
+        </footer>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
